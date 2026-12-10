@@ -40,6 +40,9 @@ orgs:
   SoFMeRight:
     maintainer: "SoFMeRight <sofmeright@gmail.com>"
     aliases: { handle: sofmeright, github: SoFMeRight, docker: sofmeright, ghcr: sofmeright }
+  YesImVegan:
+    maintainer: "YesImVegan <ofcourseimvegan@gmail.com>"
+    aliases: { handle: yesimvegan, github: YesImVegan }
 
 # ── MaintenancePolicy's OWN first-class identity (it is a repo too). ──
 metadata:
@@ -944,6 +947,40 @@ governance:
           topics: [themes, userstyles, stylus, syseggplant, customization]
           license: AGPL-3.0-only
           category: utilities
+
+    yesimvegan-docs:
+      credentials: GITLAB_YESIMVEGAN
+
+      config:
+        version: 1
+        ci:
+          forge: [gitlab]
+          image: docker.cr.optcp.com/prplanit/stagefreight:latest-dev
+        orgs:
+          YesImVegan:
+            maintainer: "YesImVegan <ofcourseimvegan@gmail.com>"
+            aliases: { handle: yesimvegan, github: YesImVegan }
+        git: { preset: "preset/git.yml" }
+        forges: { preset: "preset/forges.yml" }
+        commit: { preset: "preset/commit.yml" }
+        lint:
+          preset: "preset/lint-generic.yml"
+          modules:
+            links:
+              enabled: true
+              internal: warn
+        stencils: { presets: ["preset/stencils-base.yml", "preset/stencils-pipeline.yml"] }
+        scribe: { preset: "preset/scribe-governance.yml" }
+
+      repos:
+        Wiki:
+          at: YesImVegan/Wiki
+          title: "YesImVegan Wiki"
+          description:
+            - "A knowledge base on veganism, animal liberation, education, research, and advocacy."
+          topics: [veganism, animal-liberation, documentation, wiki]
+          license: AGPL-3.0-only
+          category: documentation
 
     # Go repos that ship an image AND a CLI. Same PrPlanIT token; the split from
     # prplanit-docker is the binary half -- archives, and releases that carry them.
